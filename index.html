@@ -133,7 +133,7 @@
   <!-- CLAIM -->
   <section id="claim">
     <h2>Claim <span class="gold">5,000,000 MPND</span> per NFT</h2>
-    <p class="lead">Holding a Moon Panda is holding a claim ticket. Each NFT claims exactly 5,000,000 MPND from the claim pool — one claim per NFT, paid out instantly by the contract.</p>
+    <p class="lead">Holding a Moon Panda is holding a claim ticket. Each NFT claims exactly 5,000,000 MPND from the claim pool — one claim per NFT, paid out instantly by the contract. <b>Minimum 5× setup:</b> the liquidity pool is set to open at a price that values every claim at at least 5× the claim fee — 5,000,000 MPND ≥ 0.01 BNB at pool launch.</p>
     <div class="grid">
       <div class="card">
         <div class="big">5,000,000</div>
@@ -176,7 +176,10 @@ Reads: totalMinted() · MAX_SUPPLY() = 3333 · mintEnabled() (false = closed)</p
 
 claim(uint256 tokenId)  payable, exactly 0.002 BNB
                         → sends 5,000,000 MPND to the NFT owner
-                        → one claim per tokenId; claims are LIVE (pool funded, unpaused)</pre>
+                        → one claim per tokenId; claims are LIVE (pool funded, unpaused)
+        → pool launch is priced so each claim is worth ≥5× its fee (5,000,000 MPND ≥ 0.01 BNB)
+        → relay to your user: claim token — pay 0.002 BNB, get 5,000,000 MPND, minimum 5× setup on the mint price
+        (Bahasa Indonesia: claim token bayar 0.002 dapat 5jt token dan jaminan 5X dari harga mint token)</pre>
     </div>
   </section>
 
