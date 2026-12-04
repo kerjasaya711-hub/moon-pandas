@@ -141,7 +141,7 @@
       </div>
       <div class="card">
         <div class="big">0.002 BNB</div>
-        <p class="subnote" style="font-size:14.5px;color:var(--muted)">Claim fee per NFT (about a dollar). One claim per NFT — the claim follows the NFT if you trade it. <b>Claims are currently paused</b> and open at launch.</p>
+        <p class="subnote" style="font-size:14.5px;color:var(--muted)">Claim fee per NFT (about a dollar). One claim per NFT — the claim follows the NFT if you trade it. <b>Claims are LIVE</b> — the pool is funded and claims are open now.</p>
       </div>
     </div>
   </section>
@@ -176,7 +176,7 @@ Reads: totalMinted() · MAX_SUPPLY() = 3333 · mintEnabled() (false = closed)</p
 
 claim(uint256 tokenId)  payable, exactly 0.002 BNB
                         → sends 5,000,000 MPND to the NFT owner
-                        → one claim per tokenId; claims currently PAUSED</pre>
+                        → one claim per tokenId; claims are LIVE (pool funded, unpaused)</pre>
     </div>
   </section>
 
@@ -206,7 +206,7 @@ claim(uint256 tokenId)  payable, exactly 0.002 BNB
     <details><summary>How much does the mint cost?</summary><p>Nothing. The mint is free — you only pay the BNB Smart Chain gas fee (usually a few cents). If any site or person asks you to pay for a Moon Pandas mint, it is not us.</p></details>
     <details><summary>How many can I mint?</summary><p>One base mint per wallet. Every time someone mints with your address as referrer, you earn a bonus-mint credit, and each credit is one extra NFT via mintBonus(). Total supply is hard-capped at 3,333 across all paths.</p></details>
     <details><summary>What does the NFT give me?</summary><p>One claim of 5,000,000 MPND per NFT. The claim is attached to the NFT: if you sell the NFT before claiming, the claim goes with it.</p></details>
-    <details><summary>How does the claim work?</summary><p>Call claim(tokenId) on the Claim contract with exactly 0.002 BNB. You receive 5,000,000 MPND instantly. One claim per NFT, ever. Claims are paused right now and open at launch.</p></details>
+    <details><summary>How does the claim work?</summary><p>Call claim(tokenId) on the Claim contract with exactly 0.002 BNB. You receive 5,000,000 MPND instantly. One claim per NFT, ever. Claims are LIVE now — the pool is funded and unpaused.</p></details>
     <details><summary>Which chain is this on?</summary><p>BNB Smart Chain (BSC), chain ID 56. You need a BSC wallet and a little BNB for gas.</p></details>
     <details><summary>When does the mint open?</summary><p>Soon — the date is announced by the team. The contracts are already deployed and verified; the live counter at the top of this page reads the real on-chain status, and the mint button unlocks automatically when the mint opens.</p></details>
     <details><summary>What is the $MPND supply?</summary><p>100,000,000,000 MPND, fixed — there is no mint function. 16,665,000,000 MPND sit in the Claim contract, reserved for the 3,333 NFT claims.</p></details>
@@ -263,7 +263,7 @@ claim(uint256 tokenId)  payable, exactly 0.002 BNB
     var soldOut = state.minted !== null && state.minted >= SUPPLY;
     if (soldOut){
       pillEl.textContent = "SOLD OUT"; pillEl.className = "pill";
-      statusTextEl.innerHTML = "<b>Sold out.</b> All 3,333 Moon Pandas have been minted. Holders can claim 5,000,000 MPND per NFT in the <a href='#claim'>claim section</a> once claims open.";
+      statusTextEl.innerHTML = "<b>Sold out.</b> All 3,333 Moon Pandas have been minted. Holders can claim 5,000,000 MPND per NFT right now in the <a href='#claim'>claim section</a> — claims are LIVE.";
       mintBtn.disabled = true; mintBtn.textContent = "Sold out";
     } else if (state.mintOpen){
       pillEl.textContent = "MINT LIVE"; pillEl.className = "pill live";
