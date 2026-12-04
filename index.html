@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moon Pandas — Free Mint FCFS · $MPND</title>
+<meta name="description" content="Moon Pandas: a free-mint NFT collection on BNB Smart Chain. 3,333 pandas, FCFS, gas only. Each NFT claims 5,000,000 $MPND.">
+<style>
+  :root{
+    --bg:#0a0d1c; --bg2:#0e1230; --card:#141936; --card2:#1a2050;
+    --line:#2a3168; --text:#eef0ff; --muted:#a6abd6;
+    --gold:#f5c451; --mint:#57e6a9; --pink:#ff7ad9; --red:#ff6b6b;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:radial-gradient(1000px 500px at 80% -10%,#1d2560 0%,transparent 60%),radial-gradient(800px 400px at 10% 0%,#14204d 0%,transparent 55%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
+  a{color:var(--mint)}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+  header{position:sticky;top:0;z-index:10;background:rgba(10,13,28,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:14px;padding:12px 0}
+  .nav img{width:38px;height:38px;border-radius:9px;image-rendering:pixelated;border:1px solid var(--line)}
+  .brand{font-weight:800;font-size:19px;letter-spacing:.3px}
+  .brand span{color:var(--gold)}
+  .nav nav{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
+  .nav nav a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:600}
+  .nav nav a:hover{color:var(--text)}
+  .hero{padding:56px 0 30px;text-align:center}
+  .hero-art{width:210px;height:210px;border-radius:22px;image-rendering:pixelated;border:2px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.5);background:#101736}
+  .moon{font-size:15px;color:var(--gold);letter-spacing:3px;text-transform:uppercase;font-weight:700;margin-top:26px}
+  h1{font-size:52px;line-height:1.05;font-weight:900;margin:8px 0 12px}
+  h1 .gold{color:var(--gold)}
+  .tag{color:var(--muted);font-size:18px;max-width:640px;margin:0 auto}
+  .chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:24px 0 6px}
+  .chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px}
+  .chip b{color:var(--gold)}
+  .statusbar{margin:26px auto 0;max-width:640px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+  .pill{display:inline-block;font-weight:800;font-size:13px;letter-spacing:1px;padding:5px 12px;border-radius:999px;background:#3a2f10;color:var(--gold);border:1px solid #6b5716}
+  .pill.live{background:#0f3527;color:var(--mint);border-color:#1d6b4a}
+  .counter{font-size:34px;font-weight:900;margin-top:10px;font-variant-numeric:tabular-nums}
+  .counter small{font-size:16px;color:var(--muted);font-weight:600}
+  .bar{height:12px;background:#0a0e26;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:12px 0 6px}
+  .bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--gold),var(--pink));transition:width .6s ease}
+  .subnote{color:var(--muted);font-size:13px}
+  section{padding:38px 0}
+  h2{font-size:30px;font-weight:900;margin-bottom:6px}
+  h2 .gold{color:var(--gold)}
+  .lead{color:var(--muted);max-width:680px;margin-bottom:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}h1{font-size:38px}.hero-art{width:160px;height:160px}}
+  .btn{display:inline-block;border:0;cursor:pointer;font-weight:800;font-size:16px;border-radius:12px;padding:14px 26px;background:linear-gradient(90deg,var(--gold),#ffb03a);color:#241a02;transition:transform .05s ease,opacity .2s}
+  .btn:active{transform:scale(.98)}
+  .btn.secondary{background:var(--card2);color:var(--text);border:1px solid var(--line)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .btnrow{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+  .walletline{font-family:var(--mono);font-size:13px;color:var(--muted);margin-top:12px;word-break:break-all}
+  .txline{font-size:14px;margin-top:10px;min-height:20px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:760px){.steps{grid-template-columns:1fr}}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+  .step .n{width:34px;height:34px;border-radius:50%;background:var(--gold);color:#241a02;font-weight:900;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+  .step h3{font-size:17px;margin-bottom:6px}
+  .step p{color:var(--muted);font-size:14px}
+  .big{font-size:40px;font-weight:900;color:var(--gold)}
+  pre{background:#070a1d;border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-family:var(--mono);font-size:13px;line-height:1.7;color:#d7dbff;white-space:pre-wrap;word-break:break-all}
+  .addr{font-family:var(--mono);font-size:13.5px;word-break:break-all}
+  .addrrow{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line)}
+  .addrrow:last-child{border-bottom:0}
+  .addrrow .lbl{font-weight:800;font-size:14px;margin-bottom:3px}
+  .copy{flex:0 0 auto;background:var(--card2);border:1px solid var(--line);color:var(--text);border-radius:9px;padding:7px 12px;font-size:12.5px;font-weight:700;cursor:pointer}
+  .copy:hover{border-color:var(--mint)}
+  details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px}
+  summary{cursor:pointer;font-weight:800;font-size:15.5px}
+  details p{color:var(--muted);margin-top:8px;font-size:14.5px}
+  footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:13.5px;text-align:center}
+  .warn{color:var(--gold)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <img src="assets/pixel-panda.webp" alt="Moon Pandas pixel panda">
+    <div class="brand">Moon <span>Pandas</span></div>
+    <nav>
+      <a href="#mint">Mint</a>
+      <a href="#claim">Claim</a>
+      <a href="#how">How it works</a>
+      <a href="#agents">For agents</a>
+      <a href="#contracts">Contracts</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- HERO -->
+  <div class="hero">
+    <img class="hero-art" src="assets/pixel-panda.webp" alt="Moon Pandas collection art — pixel panda">
+    <div class="moon">BNB Smart Chain · Free Mint · FCFS</div>
+    <h1>Moon <span class="gold">Pandas</span></h1>
+    <p class="tag">3,333 pandas headed for the moon. The NFT mint is <b>free — gas only</b>, first come first served. Every Moon Panda claims <b>5,000,000 $MPND</b>.</p>
+    <div class="chips">
+      <div class="chip">Supply <b>3,333</b></div>
+      <div class="chip">Mint price <b>FREE</b> (gas only)</div>
+      <div class="chip"><b>1</b> per wallet + referral bonus</div>
+      <div class="chip">Claim <b>5,000,000 MPND</b> / NFT</div>
+    </div>
+    <div class="statusbar">
+      <span class="pill" id="statusPill">COMING SOON</span>
+      <div class="counter"><span id="mintedCount">—</span> <small>/ 3,333 minted</small></div>
+      <div class="bar"><i id="mintBar"></i></div>
+      <div class="subnote"><span id="remainingCount">—</span> remaining · counter read live from the NFT contract on BSC</div>
+    </div>
+  </div>
+
+  <!-- MINT -->
+  <section id="mint">
+    <h2>Mint your <span class="gold">Panda</span></h2>
+    <p class="lead">Free mint, first come first served. One base mint per wallet — invite friends with your referral and earn bonus mints. You only pay the BSC gas fee.</p>
+    <div class="card">
+      <p id="mintStatusText"><span class="warn"><b>Mint is not open yet.</b></span> The contract is deployed and verified, but the owner has not opened the mint. This page reads the live on-chain status — the mint button unlocks automatically the moment the mint opens.</p>
+      <div class="btnrow">
+        <button class="btn secondary" id="connectBtn">Connect wallet</button>
+        <button class="btn" id="mintBtn" disabled>Mint not open yet</button>
+      </div>
+      <div class="walletline" id="walletLine">No wallet connected.</div>
+      <div class="txline" id="txLine"></div>
+      <p class="subnote" style="margin-top:10px">Minting calls <span class="addr">mint()</span> on the Moon Pandas NFT contract — no site fees, no middleman. Prefer your own agent? See <a href="#agents">For agents</a>.</p>
+    </div>
+  </section>
+
+  <!-- CLAIM -->
+  <section id="claim">
+    <h2>Claim <span class="gold">5,000,000 MPND</span> per NFT</h2>
+    <p class="lead">Holding a Moon Panda is holding a claim ticket. Each NFT claims exactly 5,000,000 MPND from the claim pool — one claim per NFT, paid out instantly by the contract.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="big">5,000,000</div>
+        <p class="subnote" style="font-size:14.5px;color:var(--muted)">MPND per NFT. The claim pool holds 16,665,000,000 MPND — exactly 3,333 claims, fully funded on-chain.</p>
+      </div>
+      <div class="card">
+        <div class="big">0.002 BNB</div>
+        <p class="subnote" style="font-size:14.5px;color:var(--muted)">Claim fee per NFT (about a dollar). One claim per NFT — the claim follows the NFT if you trade it. <b>Claims are currently paused</b> and open at launch.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <h2>How it <span class="gold">works</span></h2>
+    <p class="lead">Three steps, all on-chain.</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Mint the NFT — free</h3><p>When the mint opens, grab your Moon Panda for gas only. 1 per wallet, plus bonus mints earned through referrals. FCFS until all 3,333 are gone.</p></div>
+      <div class="step"><div class="n">2</div><h3>Hold your Panda</h3><p>Your NFT carries one claim of 5,000,000 MPND. The claim belongs to the NFT itself, so it moves with the token if you sell or transfer it.</p></div>
+      <div class="step"><div class="n">3</div><h3>Claim your MPND</h3><p>Once claims open, call claim on the Claim contract with 0.002 BNB and receive 5,000,000 MPND instantly. One claim per NFT, ever.</p></div>
+    </div>
+  </section>
+
+  <!-- FOR AGENTS -->
+  <section id="agents">
+    <h2>For <span class="gold">agents</span></h2>
+    <p class="lead">No website needed — interact with the contracts directly. All contracts are verified on Sourcify. Always read live state (<span class="addr">mintEnabled()</span>, <span class="addr">totalMinted()</span>) before sending a transaction.</p>
+    <div class="card">
+      <p style="font-weight:800;margin-bottom:8px">NFT — mint (free, non-payable)</p>
+      <pre>NFT contract:  0x457015a2D3D1457e28126Ec97BC7ECEF38D796E5
+Chain:         BNB Smart Chain (56)
+
+mint()                             → base mint, 1 per wallet
+mintWithReferral(address referrer) → base mint; referrer earns +1 bonus credit
+mintBonus()                        → spend 1 referral credit on an extra NFT
+
+Reads: totalMinted() · MAX_SUPPLY() = 3333 · mintEnabled() (false = closed)</pre>
+      <p style="font-weight:800;margin:16px 0 8px">Claim — 5,000,000 MPND per NFT</p>
+      <pre>Claim contract: 0xe7B85d529263891A61b09ede5f7735A3AfC2af60
+
+claim(uint256 tokenId)  payable, exactly 0.002 BNB
+                        → sends 5,000,000 MPND to the NFT owner
+                        → one claim per tokenId; claims currently PAUSED</pre>
+    </div>
+  </section>
+
+  <!-- CONTRACTS -->
+  <section id="contracts">
+    <h2>Contracts</h2>
+    <p class="lead">Verify before you take part. All three contracts are live on BNB Smart Chain and verified on Sourcify (exact match).</p>
+    <div class="card">
+      <div class="addrrow">
+        <div><div class="lbl">Moon Pandas NFT</div><div class="addr">0x457015a2D3D1457e28126Ec97BC7ECEF38D796E5</div><a href="https://bscscan.com/address/0x457015a2D3D1457e28126Ec97BC7ECEF38D796E5" target="_blank" rel="noopener">View on BscScan ↗</a></div>
+        <button class="copy" data-copy="0x457015a2D3D1457e28126Ec97BC7ECEF38D796E5">Copy</button>
+      </div>
+      <div class="addrrow">
+        <div><div class="lbl">$MPND Token</div><div class="addr">0x01e7a23A0AE66b22c3bA264C8996256f6f8F1D6c</div><a href="https://bscscan.com/address/0x01e7a23A0AE66b22c3bA264C8996256f6f8F1D6c" target="_blank" rel="noopener">View on BscScan ↗</a></div>
+        <button class="copy" data-copy="0x01e7a23A0AE66b22c3bA264C8996256f6f8F1D6c">Copy</button>
+      </div>
+      <div class="addrrow">
+        <div><div class="lbl">Claim</div><div class="addr">0xe7B85d529263891A61b09ede5f7735A3AfC2af60</div><a href="https://bscscan.com/address/0xe7B85d529263891A61b09ede5f7735A3AfC2af60" target="_blank" rel="noopener">View on BscScan ↗</a></div>
+        <button class="copy" data-copy="0xe7B85d529263891A61b09ede5f7735A3AfC2af60">Copy</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <h2>Good to <span class="gold">know</span></h2>
+    <details><summary>How much does the mint cost?</summary><p>Nothing. The mint is free — you only pay the BNB Smart Chain gas fee (usually a few cents). If any site or person asks you to pay for a Moon Pandas mint, it is not us.</p></details>
+    <details><summary>How many can I mint?</summary><p>One base mint per wallet. Every time someone mints with your address as referrer, you earn a bonus-mint credit, and each credit is one extra NFT via mintBonus(). Total supply is hard-capped at 3,333 across all paths.</p></details>
+    <details><summary>What does the NFT give me?</summary><p>One claim of 5,000,000 MPND per NFT. The claim is attached to the NFT: if you sell the NFT before claiming, the claim goes with it.</p></details>
+    <details><summary>How does the claim work?</summary><p>Call claim(tokenId) on the Claim contract with exactly 0.002 BNB. You receive 5,000,000 MPND instantly. One claim per NFT, ever. Claims are paused right now and open at launch.</p></details>
+    <details><summary>Which chain is this on?</summary><p>BNB Smart Chain (BSC), chain ID 56. You need a BSC wallet and a little BNB for gas.</p></details>
+    <details><summary>When does the mint open?</summary><p>Soon — the date is announced by the team. The contracts are already deployed and verified; the live counter at the top of this page reads the real on-chain status, and the mint button unlocks automatically when the mint opens.</p></details>
+    <details><summary>What is the $MPND supply?</summary><p>100,000,000,000 MPND, fixed — there is no mint function. 16,665,000,000 MPND sit in the Claim contract, reserved for the 3,333 NFT claims.</p></details>
+  </section>
+
+  <footer>
+    Moon Pandas · $MPND · BNB Smart Chain<br>
+    Contracts verified on Sourcify. This page reads live state from BSC — always verify the contract addresses above before transacting. Nothing here is financial advice.
+  </footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+<script>
+(function(){
+  "use strict";
+  var NFT = "0x457015a2D3D1457e28126Ec97BC7ECEF38D796E5";
+  var SUPPLY = 3333;
+  var RPCS = ["https://bsc-rpc.publicnode.com", "https://bsc-dataseed.binance.org"];
+  var SEL_TOTAL_MINTED = "0xa2309ff8"; // totalMinted()
+  var SEL_MINT_ENABLED = "0xd1239730"; // mintEnabled()
+
+  var state = { minted: null, mintOpen: false, account: null };
+
+  var $ = function(id){ return document.getElementById(id); };
+  var mintedEl = $("mintedCount"), remainEl = $("remainingCount"), barEl = $("mintBar"),
+      pillEl = $("statusPill"), statusTextEl = $("mintStatusText"),
+      connectBtn = $("connectBtn"), mintBtn = $("mintBtn"),
+      walletLine = $("walletLine"), txLine = $("txLine");
+
+  function rpcCall(to, data){
+    var body = JSON.stringify({jsonrpc:"2.0", id:1, method:"eth_call",
+      params:[{to:to, data:data}, "latest"]});
+    var chain = Promise.reject(new Error("no rpc"));
+    RPCS.forEach(function(url){
+      chain = chain.catch(function(){
+        return fetch(url, {method:"POST", headers:{"Content-Type":"application/json"}, body:body})
+          .then(function(r){ return r.json(); })
+          .then(function(j){
+            if (!j || !j.result) throw new Error("bad rpc response");
+            return j.result;
+          });
+      });
+    });
+    return chain;
+  }
+
+  function render(){
+    if (state.minted !== null){
+      mintedEl.textContent = state.minted.toLocaleString("en-US");
+      var left = Math.max(0, SUPPLY - state.minted);
+      remainEl.textContent = left.toLocaleString("en-US");
+      barEl.style.width = (state.minted / SUPPLY * 100).toFixed(2) + "%";
+    }
+    var soldOut = state.minted !== null && state.minted >= SUPPLY;
+    if (soldOut){
+      pillEl.textContent = "SOLD OUT"; pillEl.className = "pill";
+      statusTextEl.innerHTML = "<b>Sold out.</b> All 3,333 Moon Pandas have been minted. Holders can claim 5,000,000 MPND per NFT in the <a href='#claim'>claim section</a> once claims open.";
+      mintBtn.disabled = true; mintBtn.textContent = "Sold out";
+    } else if (state.mintOpen){
+      pillEl.textContent = "MINT LIVE"; pillEl.className = "pill live";
+      statusTextEl.innerHTML = "<b>The mint is LIVE.</b> Free — gas only. Connect your wallet and mint before the 3,333 are gone.";
+      mintBtn.textContent = state.account ? "Mint my Panda — FREE" : "Connect wallet to mint";
+      mintBtn.disabled = !state.account;
+    } else {
+      pillEl.textContent = "COMING SOON"; pillEl.className = "pill";
+      statusTextEl.innerHTML = "<span class='warn'><b>Mint is not open yet.</b></span> The contract is deployed and verified, but the owner has not opened the mint. This page reads the live on-chain status — the mint button unlocks automatically the moment the mint opens.";
+      mintBtn.disabled = true; mintBtn.textContent = "Mint not open yet";
+    }
+  }
+
+  function refreshStatus(){
+    return Promise.all([
+      rpcCall(NFT, SEL_TOTAL_MINTED).then(function(hex){ state.minted = parseInt(hex, 16); }).catch(function(){}),
+      rpcCall(NFT, SEL_MINT_ENABLED).then(function(hex){ state.mintOpen = parseInt(hex, 16) !== 0; }).catch(function(){})
+    ]).then(render);
+  }
+
+  // Copy buttons
+  document.querySelectorAll(".copy").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var text = btn.getAttribute("data-copy");
+      function done(){ btn.textContent = "Copied!"; setTimeout(function(){ btn.textContent = "Copy"; }, 1400); }
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done).catch(done);
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); } catch(e){}
+        document.body.removeChild(ta); done();
+      }
+    });
+  });
+
+  // Wallet connect
+  function shortAddr(a){ return a.slice(0, 6) + "…" + a.slice(-4); }
+  connectBtn.addEventListener("click", function(){
+    if (!window.ethereum){
+      walletLine.textContent = "No Web3 wallet found. Install MetaMask (or another BSC wallet), then reload this page.";
+      return;
+    }
+    txLine.textContent = "";
+    window.ethereum.request({method:"eth_requestAccounts"})
+      .then(function(accs){
+        state.account = accs && accs[0] ? accs[0] : null;
+        if (!state.account) throw new Error("no account");
+        return window.ethereum.request({method:"eth_chainId"});
+      })
+      .then(function(chainId){
+        if (chainId !== "0x38"){
+          return window.ethereum.request({method:"wallet_switchEthereumChain", params:[{chainId:"0x38"}]});
+        }
+      })
+      .then(function(){
+        walletLine.textContent = "Connected: " + shortAddr(state.account) + " · BNB Smart Chain";
+        connectBtn.textContent = "Connected";
+        render();
+      })
+      .catch(function(err){
+        walletLine.textContent = "Connection failed: " + (err && err.message ? err.message : err);
+      });
+  });
+  if (window.ethereum && window.ethereum.on){
+    window.ethereum.on("accountsChanged", function(accs){
+      state.account = accs && accs[0] ? accs[0] : null;
+      walletLine.textContent = state.account ? ("Connected: " + shortAddr(state.account) + " · BNB Smart Chain") : "No wallet connected.";
+      connectBtn.textContent = state.account ? "Connected" : "Connect wallet";
+      render();
+    });
+    window.ethereum.on("chainChanged", function(){ render(); });
+  }
+
+  // Mint
+  mintBtn.addEventListener("click", function(){
+    if (!state.mintOpen || !state.account) return;
+    if (typeof ethers === "undefined"){
+      txLine.textContent = "Mint library failed to load — check your connection and reload.";
+      return;
+    }
+    mintBtn.disabled = true; txLine.textContent = "Preparing mint… confirm in your wallet.";
+    var provider = new ethers.BrowserProvider(window.ethereum);
+    provider.getSigner()
+      .then(function(signer){
+        var nft = new ethers.Contract(NFT, ["function mint() external"], signer);
+        return nft.mint();
+      })
+      .then(function(tx){
+        txLine.innerHTML = "Mint sent: <a href='https://bscscan.com/tx/" + tx.hash + "' target='_blank' rel='noopener'>" + tx.hash.slice(0,18) + "…</a> — waiting for confirmation…";
+        return tx.wait();
+      })
+      .then(function(){
+        txLine.innerHTML = "✅ Mint confirmed — your Moon Panda is in your wallet. Welcome to the moon crew!";
+        refreshStatus();
+      })
+      .catch(function(err){
+        var msg = (err && (err.shortMessage || err.message)) || String(err);
+        txLine.textContent = "Mint failed: " + msg;
+      })
+      .finally(function(){ render(); });
+  });
+
+  refreshStatus();
+  setInterval(refreshStatus, 30000);
+})();
+</script>
+</body>
+</html>
