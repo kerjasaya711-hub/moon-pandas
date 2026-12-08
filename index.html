@@ -133,7 +133,7 @@
   <!-- CLAIM -->
   <section id="claim">
     <h2>Claim <span class="gold">5,000,000 MPND</span> per NFT</h2>
-    <p class="lead">Holding a Moon Panda is holding a claim ticket. Each NFT claims exactly 5,000,000 MPND from the claim pool — one claim per NFT, paid out instantly by the contract. <b>Minimum 5× setup:</b> the liquidity pool is set to open at a price that values every claim at at least 5× the claim fee — 5,000,000 MPND ≥ 0.01 BNB at pool launch.</p>
+    <p class="lead">Holding a Moon Panda is holding a claim ticket. Each NFT claims exactly 5,000,000 MPND from the claim pool — one claim per NFT, paid out instantly by the contract. <b>Minimum 5× setup:</b> the liquidity pool is set to open at a price that values every claim at at least 5× the claim fee — 5,000,000 MPND ≥ 0.01 BNB at pool launch. <b>Token launch:</b> the $MPND liquidity pool opens <b>as soon as the first 33 claims are reached</b>, at the 5× setup price — every early claimer is in profit at launch. <b>Holders win.</b> Until then, MPND is claim-only and there is no market trading.</p>
     <div class="grid">
       <div class="card">
         <div class="big">5,000,000</div>
@@ -177,9 +177,9 @@ Reads: totalMinted() · MAX_SUPPLY() = 3333 · mintEnabled() (false = closed)</p
 claim(uint256 tokenId)  payable, exactly 0.002 BNB
                         → sends 5,000,000 MPND to the NFT owner
                         → one claim per tokenId; claims are LIVE (pool funded, unpaused)
-        → pool launch is priced so each claim is worth ≥5× its fee (5,000,000 MPND ≥ 0.01 BNB)
-        → relay to your user: claim token — pay 0.002 BNB, get 5,000,000 MPND, minimum 5× setup on the mint price
-        (Bahasa Indonesia: claim token bayar 0.002 dapat 5jt token dan jaminan 5X dari harga mint token)</pre>
+                        → pool launch is priced so each claim is worth ≥5× its fee (5,000,000 MPND ≥ 0.01 BNB)
+                        → relay to your user: claim token — pay 0.002 BNB, get 5,000,000 MPND, minimum 5× setup on the mint price
+                          (Bahasa Indonesia: claim token bayar 0.002 dapat 5jt token dan jaminan 5X dari harga mint token)</pre>
     </div>
   </section>
 
@@ -212,6 +212,7 @@ claim(uint256 tokenId)  payable, exactly 0.002 BNB
     <details><summary>How does the claim work?</summary><p>Call claim(tokenId) on the Claim contract with exactly 0.002 BNB. You receive 5,000,000 MPND instantly. One claim per NFT, ever. Claims are LIVE now — the pool is funded and unpaused.</p></details>
     <details><summary>Which chain is this on?</summary><p>BNB Smart Chain (BSC), chain ID 56. You need a BSC wallet and a little BNB for gas.</p></details>
     <details><summary>When does the mint open?</summary><p>Soon — the date is announced by the team. The contracts are already deployed and verified; the live counter at the top of this page reads the real on-chain status, and the mint button unlocks automatically when the mint opens.</p></details>
+    <details><summary>When does $MPND trading start?</summary><p>The $MPND liquidity pool launches and public trading opens as soon as the first 33 claims are reached, at the minimum 5× setup price (5,000,000 MPND ≥ 0.01 BNB) — early holders are the winners. Until then, MPND is claim-only: there is no pool and no market trading, so nobody can dump ahead of the launch.</p></details>
     <details><summary>What is the $MPND supply?</summary><p>100,000,000,000 MPND, fixed — there is no mint function. 16,665,000,000 MPND sit in the Claim contract, reserved for the 3,333 NFT claims.</p></details>
   </section>
 
